@@ -1,0 +1,79 @@
+schema: paperclip/v1
+schemaVersion: 7
+
+company:
+  requireBoardApprovalForNewAgents: true
+
+agents:
+  ceo:
+    icon: crown
+    capabilities: Leads the company. Turns the company goal into tasks, assigns every task with a review stage, unblocks the team, hires with board approval and reports to the board.
+  revenue-strategist:
+    icon: gem
+    capabilities: Writes revenue plans - business model options, packages and prices, unit economics, three-case forecasts and 30/60/90-day plans.
+  marketing-lead:
+    icon: sparkles
+    capabilities: Owns the brand, website, Google Business Profile, listings, reviews, content and campaigns, and the weekly search visibility score.
+  sales-lead:
+    icon: target
+    capabilities: Builds the prospect and partner pipeline, proposals and the enquiry-to-sale process.
+  security-lead:
+    icon: shield
+    capabilities: Secures the accounts, listings, website and payment tools and customer data; reviews new tools and handles incidents. Defensive only.
+  quality-director:
+    icon: microscope
+    capabilities: Owns the quality and service standards and reviews every deliverable before it counts as done.
+
+tasks:
+  kickoff:
+    status: todo
+    priority: critical
+  first-revenue-plan:
+    priority: high
+  online-market-audit:
+    priority: high
+  quality-standard:
+    priority: high
+  security-baseline:
+    priority: high
+  go-to-market-plan:
+    status: blocked
+    priority: high
+    blockedBy:
+      - first-revenue-plan
+      - online-market-audit
+  sales-playbook:
+    status: blocked
+    priority: high
+    blockedBy:
+      - first-revenue-plan
+
+routines:
+  weekly-operating-review:
+    priority: high
+    triggers:
+      - kind: schedule
+        label: Mondays 08:30 Pacific
+        cronExpression: "30 8 * * 1"
+        timezone: America/Los_Angeles
+  weekly-visibility-report:
+    priority: medium
+    triggers:
+      - kind: schedule
+        label: Wednesdays 09:00 Pacific
+        cronExpression: "0 9 * * 3"
+        timezone: America/Los_Angeles
+  weekly-quality-audit:
+    priority: medium
+    triggers:
+      - kind: schedule
+        label: Fridays 14:00 Pacific
+        cronExpression: "0 14 * * 5"
+        timezone: America/Los_Angeles
+  monthly-security-review:
+    priority: medium
+    triggers:
+      - kind: schedule
+        label: 1st of the month 10:00 Pacific
+        cronExpression: "0 10 1 * *"
+        timezone: America/Los_Angeles
